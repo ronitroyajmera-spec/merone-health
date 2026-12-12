@@ -12,7 +12,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* merone — warm ink + ember palette. Sections: tokens · base · hero · shell · app blocks · forms · drawer · player */
-:root{--bg:#0D0C11;--s1:#15141B;--s2:#1D1C25;--s3:#282733;--text:#F5F1EA;--mute:#9C97A8;--line:rgba(255,255,255,.08);--ember:#FF7A45;--amber:#FFC46B;--rose:#F472B6;--violet:#9B8CFF;--mint:#5EEAD4;--bad:#FF6B81;--grad:linear-gradient(135deg,#FF7A45,#F472B6);color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#0D0C11;--s1:#15141B;--s2:#1D1C25;--s3:#282733;--text:#F5F1EA;--mute:#9C97A8;--line:rgba(255,255,255,.08);--ember:#FF7A45;--amber:#FFC46B;--rose:#F472B6;--violet:#9B8CFF;--mint:#5EEAD4;--bad:#FF6B81;--grad:linear-gradient(135deg,#FF7A45,#F472B6);color-scheme:dark}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:var(--bg);color:var(--text);font:400 16px/1.6 'DM Sans',system-ui,sans-serif;overflow-x:hidden}
@@ -449,6 +449,74 @@ main#app{max-width:720px}
   .logcol{padding:28px}
   .dock{width:460px}
 }
+
+/* ===== v16: fit fixes for phones + laptops ===== */
+html,body{max-width:100%}
+.topbar{gap:8px;flex-wrap:nowrap}
+.ic,.lv,#dotsBtn{flex:none}
+.ic svg,#dotsBtn svg{flex:none;width:22px;height:22px;min-width:22px}
+#dotsBtn{min-width:104px;justify-content:center;white-space:nowrap}
+.wm{flex:0 1 auto;min-width:0;white-space:nowrap}.mark{flex:none}
+.topbar .wm{margin-right:0}
+.hero{padding-top:calc(86px + env(safe-area-inset-top,0px))}
+.mesh{-webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+.hint{max-width:min(250px,calc(100vw - 36px))}
+body.sheet{overflow:hidden}
+input,select{min-width:0;max-width:100%}
+input[type=date]{-webkit-appearance:none;appearance:none;text-align:left;display:block}
+input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
+.toast{border-radius:22px;text-align:left;width:max-content;line-height:1.3}
+dialog{max-height:92vh;max-height:92dvh}
+#e-pills{display:none}
+.dock button{min-width:0}
+.item .l1 strong{min-width:0;overflow-wrap:anywhere}
+.fav .fb{min-width:0}.fav .l1{display:flex;justify-content:space-between;gap:8px}.fav .l1 strong{min-width:0;overflow-wrap:anywhere}.fav .l1 .mono{white-space:nowrap;color:var(--amber);font-weight:700}
+.tm-pre .btn{min-width:0}
+@media(max-width:400px){
+  .lv>span:last-child{display:none}.lv{padding:0 6px}
+  .wm{font-size:1.25rem;gap:8px}.mark{width:28px;height:28px}
+  .topbar{padding-left:10px;padding-right:10px}
+  .energy{gap:5px}.energy button{font-size:.6rem;min-height:56px;padding:6px 1px;overflow:hidden}.energy b{font-size:1.15rem}
+  .pill{padding:0 11px;font-size:.8rem}
+  .tm-pre .btn{font-size:.78rem;padding:0 2px}
+  .card,.logcol{padding:16px}
+  .dock button{font-size:.64rem}
+  .badges{gap:8px}.badge{padding:14px 6px 12px}.badge small{font-size:.72rem}
+  .goalcard{flex-direction:column;align-items:center;text-align:center}.goalside{width:100%}.goalside .togo{text-align:center}.goalside .center{justify-content:center}
+  .tiles b{font-size:1.6rem}.bignum{font-size:3.6rem}
+  .chal{left:14px;right:14px;gap:10px;padding:10px 12px}
+  .rstats{grid-template-columns:1fr}
+  .heat{gap:5px}
+  .fav{grid-template-columns:auto auto minmax(0,1fr)!important}.fav>.btn{grid-column:1/-1}
+  .acts .btn{padding:0 10px}
+  .customrange{grid-template-columns:1fr}
+}
+@media(max-width:560px){#v-history .acts{justify-content:stretch}#v-history .acts .btn{flex:1}}
+@media(max-height:520px) and (orientation:landscape){
+  .hero{padding-top:calc(70px + env(safe-area-inset-top,0px));padding-bottom:100px}.wheel{width:min(100%,220px)}
+  .dock{width:min(calc(100% - 24px),420px)}
+}
+@media(min-width:1000px){
+  .hero-grid{gap:56px}.wheel{width:min(100%,420px)}
+  main#app{max-width:760px}
+}
+body.nochart .chartbox{height:auto;min-height:48px}body.nochart .chartbox canvas{display:none}body.nochart .chartbox::after{content:"Charts need an internet connection to load.";color:var(--mute);font-size:.85rem}
+.chartbox canvas{max-width:100%}
+
+/* v16b */
+.legend .h0{outline:1px solid rgba(255,255,255,.14);outline-offset:-1px}
+#v-history .filters label.fl:not(.wide){grid-column:1/-1}
+.nbrow b{min-width:0;overflow-wrap:anywhere}
+dialog .row .btn{white-space:nowrap}
+@media(max-width:400px){
+  .two2{grid-template-columns:minmax(0,1fr)}
+  dialog{padding:18px;border-radius:24px}
+  dialog .row .btn{padding:0 10px;font-size:.88rem;flex:1 1 0}
+  .energy,dialog .energy{gap:4px}.energy button{font-size:.55rem;letter-spacing:-.02em}
+}
+
+.tp{white-space:nowrap;display:inline-block;overflow-wrap:normal}
+#notifyForm label[for=nEmail]{margin-top:16px}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 </head>
@@ -773,7 +841,7 @@ function renderAlerts() {
   const list = [], t = today(), w = sum(last7());
   const last = S.entries.length ? S.entries.reduce((m, e) => e.date > m ? e.date : m, '') : null;
   const gap = last ? diffDays(t, last) : null;
-  if (gap === null) list.push(['bad', '😴', 'No activity logged for 3 days. Time to move!']);
+  if (gap === null) list.push(['warn', '👟', 'No activity logged yet. Log your first session to start a streak!']);
   else if (gap >= 3) list.push(['bad', '😴', `No activity logged for ${gap} days. Time to move!`]);
   else if (gap === 0) list.push(['good', '🔥', `Active today. ${streaks().cur}-day streak — keep the momentum!`]);
   else list.push(['good', '⚡', gap === 1 ? 'Last active yesterday. Log a session today to keep your streak alive.' : 'Last active 2 days ago. Move today to stay on track.']);
@@ -785,6 +853,7 @@ function renderAlerts() {
   $('#alerts').innerHTML = list.map(([c, i, m]) => `<div class="alert ${c}"><span aria-hidden="true">${i}</span><span>${esc(m)}</span></div>`).join('');
 }
 function renderCharts() {
+  document.body.classList.toggle('nochart', typeof Chart === 'undefined');
   if (typeof Chart === 'undefined') return;
   Chart.defaults.color = '#9C97A8'; Chart.defaults.font.family = "'DM Sans',sans-serif"; Chart.defaults.borderColor = 'rgba(255,255,255,.07)';
   const w = last7(), by = {};
@@ -893,7 +962,7 @@ function renderHistory() {
   $('#hCount').textContent = `Showing ${list.length} of ${S.entries.length} entries`;
   $('#history').innerHTML = list.length ? list.map(e => `<li class="item"><span class="ico" aria-hidden="true">${ICON[e.activity]}</span>
     <div><div class="l1"><strong>${esc(e.activity)}</strong><span class="mono">${e.minutes} min</span></div>
-    <div class="l2">${fmt(e.date)} · Energy ${e.energy}/5 ${ENERGY[e.energy - 1]}${HOME.some(h => h[0] === e.activity) ? ' · 🏠 Home' : ''}</div>${e.note ? `<p class="note">${esc(e.note)}</p>` : ''}</div>
+    <div class="l2">${fmt(e.date)} · Energy ${e.energy}/5 ${ENERGY[e.energy - 1]}${HOME.some(h => h[0] === e.activity) ? ' · 🏠 Home' : ''}</div>${e.note ? `<p class="note-t">${esc(e.note)}</p>` : ''}</div>
     <div class="acts"><button class="btn sm ghost" data-edit="${e.id}" type="button">Edit</button><button class="btn sm ghost danger" data-del="${e.id}" type="button">Delete</button></div></li>`).join('')
     : `<li class="empty">${S.entries.length ? 'No entries match these filters. Try clearing the search or dates.' : 'No activities yet. Log your first session above or load sample data.'}</li>`;
 }
@@ -905,7 +974,7 @@ function formHTML(p) {
   <div class="pills" id="${p}pills">${pillsHTML(p === 'f-' ? modeActs() : ACTS)}</div><p class="err" id="${p}act-err" role="alert"></p></div>
   <div class="field"><label for="${p}min">Minutes</label><input type="number" id="${p}min" inputmode="numeric" min="1" step="1" placeholder="e.g. 30"><p class="err" id="${p}min-err" role="alert"></p></div>
   <div class="field"><label id="${p}elab">Energy after</label><div class="energy" id="${p}energy" role="radiogroup" aria-labelledby="${p}elab" data-v="0">${ENERGY.map((l, i) => `<button type="button" role="radio" aria-checked="false" data-v="${i+1}"><b>${i+1}</b>${l}</button>`).join('')}</div><p class="err" id="${p}energy-err" role="alert"></p></div>
-  <div class="field"><label for="${p}note">Note (optional)</label><input type="text" id="${p}note" maxlength="140" placeholder="Evening park walk after tuition"><p class="err" id="${p}note-err" role="alert"></p></div>`;
+  <div class="field"><label for="${p}note">Note (optional)</label><input type="text" id="${p}note" maxlength="120" placeholder="Evening park walk after tuition"><p class="err" id="${p}note-err" role="alert"></p></div>`;
 }
 const getForm = p => ({ date: $(`#${p}date`).value, activity: $(`#${p}act`).value, minutes: $(`#${p}min`).value, energy: Number($(`#${p}energy`).dataset.v) || 0, note: $(`#${p}note`).value.trim() });
 function setEnergy(p, n) { const g = $(`#${p}energy`); g.dataset.v = n; $$('button', g).forEach(b => { const on = +b.dataset.v === n; b.classList.toggle('on', on); b.setAttribute('aria-checked', on); }); }
@@ -1079,11 +1148,11 @@ const VIEWS = [['today', 'Today', 'Alerts, today so far, next badge'], ['stats',
 const CHEV = '<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
 $('#menuList').innerHTML = VIEWS.map(([k, t, d]) => `<button class="mrow" data-view="${k}" type="button"><span class="mi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="${IC[k]}"/></svg></span><span><b>${t}</b><small>${d}</small></span>${CHEV}</button>`).join('');
 function show(k) { $$('.view').forEach(v => v.classList.toggle('on', v.id === 'v-' + k)); const m = k === 'menu'; back.hidden = m; ttl.textContent = m ? 'merone' : VIEWS.find(v => v[0] === k)[1]; $('.sbody').scrollTo(0, 0); document.dispatchEvent(new CustomEvent('fs:view', { detail: k })); }
-function openSide(k = 'menu') { show(k); side.classList.add('open'); scrim.classList.add('on'); side.setAttribute('aria-hidden', 'false'); dots.setAttribute('aria-expanded', 'true'); $('#sideClose').focus({ preventScroll: true }); }
-function closeSide() { if (!side.classList.contains('open')) return; side.classList.remove('open'); scrim.classList.remove('on'); side.setAttribute('aria-hidden', 'true'); dots.setAttribute('aria-expanded', 'false'); dockSet('home'); setTimeout(() => { if (scrollY < 300) showHint(); }, 650); }
+function openSide(k = 'menu') { document.body.classList.add('sheet'); show(k); side.classList.add('open'); scrim.classList.add('on'); side.setAttribute('aria-hidden', 'false'); dots.setAttribute('aria-expanded', 'true'); $('#sideClose').focus({ preventScroll: true }); }
+function closeSide() { if (!side.classList.contains('open')) return; document.body.classList.remove('sheet'); side.classList.remove('open'); scrim.classList.remove('on'); side.setAttribute('aria-hidden', 'true'); dots.setAttribute('aria-expanded', 'false'); dockSet('home'); setTimeout(() => { if (scrollY < 300) showHint(); }, 650); }
 function dockSet(k) { $$('.dock button').forEach(b => b.classList.toggle('on', b.dataset.nav === k)); }
 $('.dock').addEventListener('click', e => { const b = e.target.closest('[data-nav]'); if (!b) return; const k = b.dataset.nav;
-  if (k === 'home') { closeSide(); scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(showHint, 700); } else if (k === 'log') { closeSide(); $('#logSec').scrollIntoView({ behavior: 'smooth', block: 'start' }); } else { openSide(k === 'more' ? 'menu' : k); dockSet(k); } });
+  if (k === 'home') { closeSide(); scrollTo({ top: 0, behavior: 'smooth' }); setTimeout(showHint, 700); } else if (k === 'log') { closeSide(); $('#logSec').scrollIntoView({ behavior: 'smooth', block: 'start' }); dockSet('log'); } else { openSide(k === 'more' ? 'menu' : k); dockSet(k); } });
 dots.onclick = () => (side.classList.contains('open') ? closeSide() : openSide());
 function tab(k) { $$('.seg button[data-tab]').forEach(b => { const on = b.dataset.tab === k; b.classList.toggle('on', on); b.setAttribute('aria-selected', on); }); $('#timerCard').hidden = k !== 'timer'; $('#addCard').hidden = k !== 'log'; }
 $('.seg').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) { tab(b.dataset.tab); if (b.dataset.tab === 'timer') document.dispatchEvent(new CustomEvent('fs:timeropen')); } });
