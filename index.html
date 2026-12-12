@@ -417,6 +417,38 @@ body.home #logTitle::after{content:"Home";margin-left:10px;padding:3px 9px;borde
 .logcol.swap .pill:nth-child(2){animation-delay:.04s}.logcol.swap .pill:nth-child(3){animation-delay:.08s}.logcol.swap .pill:nth-child(4){animation-delay:.12s}.logcol.swap .pill:nth-child(5){animation-delay:.16s}.logcol.swap .pill:nth-child(6){animation-delay:.2s}.logcol.swap .pill:nth-child(7){animation-delay:.24s}.logcol.swap .pill:nth-child(n+8){animation-delay:.28s}
 @keyframes pillin{from{opacity:0;transform:translateY(10px) scale(.85)}to{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){.modeflash,.logcol.swap,.logcol.swap .pill,.modesw .hm{animation:none!important}}
+/* ===== v15: responsive fit (phone + laptop) ===== */
+:root{--wrap:1180px;--padx:max(clamp(18px,5vw,80px),calc((100% - var(--wrap)) / 2))}
+.topbar{padding-left:max(14px,calc((100% - var(--wrap)) / 2));padding-right:max(14px,calc((100% - var(--wrap)) / 2))}
+.hero{padding-left:var(--padx);padding-right:var(--padx)}
+.chal{left:var(--padx);right:var(--padx)}
+main#app{max-width:720px}
+#fCat{width:100%}
+/* timer: no duplicate readout while you are still setting the time */
+#timerCard:has(#tSet:not([hidden])) #tDisplay{display:none}
+.stp{height:36px}.tf input{min-height:56px}.tfields b{margin-top:56px}
+/* phones */
+@media(max-width:560px){
+  .hero{padding-top:78px;padding-bottom:112px}
+  .hero h1{font-size:clamp(2.5rem,12vw,3.2rem)}
+  .hero .lead{display:none}
+  .hintslot{min-height:44px}
+  .wheel{width:min(100%,250px)}
+  .hero .cta,.hero .ctas{gap:10px}
+  .goalpill{margin-top:10px}
+  .logcol{padding:18px}
+  .tfields{gap:6px}.tf{max-width:92px}
+  .tm-top h3,.logh{font-size:1.25rem}
+  .badges{gap:10px}.badge{padding:16px 8px 14px}
+}
+/* laptops and wide screens */
+@media(min-width:1000px){
+  .hero{padding-top:96px;padding-bottom:128px}
+  .hero-grid{align-items:center}
+  main#app{padding-top:20px}
+  .logcol{padding:28px}
+  .dock{width:460px}
+}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
 </head>
@@ -440,7 +472,7 @@ body.home #logTitle::after{content:"Home";margin-left:10px;padding:3px 9px;borde
       <div class="hintslot"><div class="hint" id="menuHint" role="status">Tap Menu for stats, history, badges, favorites and more</div></div>
       <div class="modesw" role="tablist" aria-label="Workout mode"><button type="button" role="tab" class="on" aria-selected="true" data-mode="std">Standard</button><button type="button" role="tab" aria-selected="false" data-mode="home"><span class="hm">🏠</span> Home</button></div>
       <p class="note"><span class="dot"></span><span id="heroNote">Free · No login · Stays on your device</span></p>
-      <h1>Every day<br><em>counts.</em></h1>
+      <h1>Every day <br><em>counts.</em></h1>
       <p class="lead">merone turns your walks, rides and gym sessions into a week you can see. Log in seconds, close your goal ring and keep the streak going.</p>
       <div class="cta"><a class="btn primary big" href="#app">Get started</a><button class="btn ghost big" id="heroHow" type="button">How it works</button></div>
       <button class="goalpill" id="btnGoalMain" type="button">🎯 Weekly goal: <b id="gmVal">300</b> min <span>Edit</span></button>
