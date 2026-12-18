@@ -1,4 +1,6 @@
-merone: A Student Fitness Tracker That Shows Your Week as a Wheel
+merone:
+
+
 The problem
 
 Students want to stay active, but the usual fitness apps work against them. They ask for an account before you can do anything, push subscriptions, collect personal data, and assume you have a gym membership and a regular routine. Student life has none of that. Timetables change every week, exams eat whole days, and a missed workout often turns into a missed month. When people fall off, most apps make them feel like they failed.
