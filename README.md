@@ -93,7 +93,7 @@ A Menu hint tooltip that points to where stats, history, badges and favorites ar
 Toast messages for saves and deletes
 No login, with all data stored in your browser
 Responsive layout for phone and laptop
-
-moreover wat I will add next is friendly competition and optional email nudges with sync all accross all devices .
+I have used codex, gemini, and used claude figma to build this alomg wiht coding and designing some parts of it myself.
+moreover what I will add next is friendly competition and optional email nudges with sync all accross all devices .
 thank you ...
 
